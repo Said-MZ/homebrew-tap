@@ -1,25 +1,25 @@
 class Yayata < Formula
   desc "A mouse-first todo app for the terminal"
   homepage "https://github.com/Said-MZ/yayata#readme"
-  version "0.3.0"
+  version "0.4.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/Said-MZ/yayata/releases/download/v0.3.0/yayata-aarch64-apple-darwin.tar.xz"
-      sha256 "06e9563ad7128b9cc41bdda1a71509158b2cd9102c431feb1f87f258b17d9d31"
+      url "https://github.com/Said-MZ/yayata/releases/download/v0.4.0/yayata-aarch64-apple-darwin.tar.xz"
+      sha256 "69de6e69f1cfd04bbf3d11a9a62b54e1309ea1c01115b7d1a3aa0c4774dba362"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/Said-MZ/yayata/releases/download/v0.3.0/yayata-x86_64-apple-darwin.tar.xz"
-      sha256 "02ad62915e6b8a2c87f453a143b432671d569b2bde8a6b5b4ed34b2dd95afbaf"
+      url "https://github.com/Said-MZ/yayata/releases/download/v0.4.0/yayata-x86_64-apple-darwin.tar.xz"
+      sha256 "ca6067c68f7c28a05baca7e6c3049681f773f08cfd3789045288eebf3af0091b"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/Said-MZ/yayata/releases/download/v0.3.0/yayata-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "ccf259230e3833f0d25c80221c3ec8781ab43b67519f7ea93894addba7e381fa"
+      url "https://github.com/Said-MZ/yayata/releases/download/v0.4.0/yayata-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "a29fc1dcb65e765f5fe3487c7431bb053123fa3ea932d3090527190f87fd28d0"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/Said-MZ/yayata/releases/download/v0.3.0/yayata-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "9ce84b3b7a0413978bf9e08d3bbf6a6afde8bdfd602bbea13d048cdb10e16a8b"
+      url "https://github.com/Said-MZ/yayata/releases/download/v0.4.0/yayata-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "4907a8b3c385e3b1a5839816a7bb5f0ddf123de0326096636d8993704314ef73"
     end
   end
   license any_of: ["MIT", "Apache-2.0"]
