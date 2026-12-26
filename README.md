@@ -1,2 +1,2 @@
 # homebrew-tap
-Homebrew formulae for Said-MZ tools
+Homebrew formulae and casks for Said-MZ tools

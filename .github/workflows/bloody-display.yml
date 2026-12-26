@@ -1,0 +1,35 @@
+name: Bloody Display
+on:
+  push:
+    paths: ["Casks/bloody-display.rb", ".github/workflows/bloody-display.yml"]
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      APP: /Applications/Bloody Display.app
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew update
+      - name: Use this commit as the tap
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/said-mz"
+          cp -R "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/said-mz/homebrew-tap"
+      - run: brew install --cask said-mz/tap/bloody-display
+      - name: No quarantine mark, and the signature is valid
+        run: |
+          ! xattr -r "$APP" | grep com.apple.quarantine
+          codesign --verify --deep --strict "$APP"
+      - name: The app opens and stays open
+        run: |
+          open "$APP"
+          sleep 10
+          pgrep -fl BloodyDisplay
+      - run: brew uninstall --cask bloody-display
+      - run: test ! -e "$APP"
